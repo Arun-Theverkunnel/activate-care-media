@@ -50,7 +50,7 @@
       var hl = title.querySelector('.ac-hx-hl');
       if (hl && !(hl.previousSibling && hl.previousSibling.nodeName === 'BR')) title.insertBefore(D.createElement('br'), hl);
       var tw = split(title);
-      var bits = $$('.ac-hx-pill, .ac-hx-lead, .ac-hx-actions > *, .ac-hx-stat');
+      var bits = $$('.ac-hx-pill:not(.ac-pill-live), .ac-hx-lead, .ac-hx-actions > *, .ac-hx-stat');
       g.set(tw, {yPercent:110}); g.set(bits, {autoAlpha:0, y:24});
       onView(title, function(){
         g.to(tw, {yPercent:0, duration:1, ease:'power4.out', stagger:.06, delay:.2});

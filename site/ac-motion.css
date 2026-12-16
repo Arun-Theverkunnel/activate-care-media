@@ -167,7 +167,7 @@ body.ac-has-vhero .ac-hx > .w-background-video .ac-hx-pill.ac-pill-live{position
 /* hero text in two columns on wide screens */
 @media (min-width:992px){
 body.ac-has-vhero .ac-hx .ac-hx-grid{padding-top:clamp(44px,5vw,80px)}
-body.ac-has-acc .ac-hx .ac-hx-grid>div:first-child{max-width:none!important;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);column-gap:clamp(40px,6vw,120px);align-items:end}
+body.ac-has-acc .ac-hx .ac-hx-grid>div:first-child{max-width:none!important;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:clamp(40px,6vw,120px);align-items:end}
 body.ac-has-acc .ac-hx .ac-hx-grid>div:first-child>*{grid-column:2}
 body.ac-has-acc .ac-hx .ac-hx-grid>div:first-child>.ac-hx-title{grid-column:1;grid-row:1/span 2;margin-bottom:0}
 body.ac-has-acc .ac-hx .ac-hx-lead{grid-row:1;margin-top:0;margin-bottom:24px;align-self:end}
@@ -178,3 +178,5 @@ body.ac-has-acc .ac-hx .ac-hx-actions{grid-row:2;margin-top:0}
 .ac-pop textarea.ac-input{min-height:84px;resize:vertical}
 .ac-pop .ac-chips{gap:6px;margin-bottom:16px}
 .ac-pop .ac-chip-opt{padding:8px 12px;font-size:13px}
+.ac-pop{z-index:1006!important}
+@media (min-width:992px){body.ac-has-acc .ac-hx .ac-hx-actions{display:flex;flex-wrap:wrap;gap:12px}}
