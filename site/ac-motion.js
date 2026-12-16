@@ -208,7 +208,9 @@
     var pill = D.querySelector('.ac-hx-pill');
     if (pill && !pill.querySelector('.ac-ndis-mark')) { var im = D.createElement('img'); im.className='ac-ndis-mark'; im.src=MEDIA+'img/ndis-i-love.png'; im.alt='I love NDIS'; im.width=30; im.height=30; pill.insertBefore(im, pill.firstChild); }
     var vid = D.querySelector('.ac-hx > .w-background-video');
-    if (pill && vid && !pill.classList.contains('ac-pill-live')) { pill.classList.add('ac-pill-live'); var dot = D.createElement('span'); dot.className = 'ac-live-dot'; dot.setAttribute('aria-hidden','true'); pill.insertBefore(dot, pill.firstChild); vid.appendChild(pill); }
+    if (pill && vid && !pill.classList.contains('ac-pill-live')) { pill.classList.add('ac-pill-live'); var dot = D.createElement('span'); dot.className = 'ac-live-dot'; dot.setAttribute('aria-hidden','true'); pill.insertBefore(dot, pill.firstChild); vid.appendChild(pill);
+      var tw = D.createTreeWalker(pill, NodeFilter.SHOW_TEXT), tn;
+      while ((tn = tw.nextNode())) { var i = tn.nodeValue.indexOf(' \u00b7 '); if (i > -1) { var more = D.createElement('span'); more.className = 'ac-pill-more'; more.textContent = tn.nodeValue.slice(i); tn.nodeValue = tn.nodeValue.slice(0, i); tn.parentNode.insertBefore(more, tn.nextSibling); break; } } }
     var fl = D.querySelector('.ac-footer-logo-img');
     if (fl && !D.querySelector('.ac-ndis-badge')) { var bd = D.createElement('div'); bd.className='ac-ndis-badge'; bd.innerHTML='<img src="'+MEDIA+'img/ndis-i-love.png" alt="I love NDIS" width="34" height="34">Registered NDIS provider'; fl.parentNode.insertBefore(bd, fl.nextSibling); }
   }

@@ -180,3 +180,10 @@ body.ac-has-acc .ac-hx .ac-hx-actions{grid-row:2;margin-top:0}
 .ac-pop .ac-chip-opt{padding:8px 12px;font-size:13px}
 .ac-pop{z-index:1006!important}
 @media (min-width:992px){body.ac-has-acc .ac-hx .ac-hx-actions{display:flex;flex-wrap:wrap;gap:12px}}
+@media (max-width:767px){
+body.ac-has-vhero .ac-hx > .w-background-video .ac-hx-pill.ac-pill-live{left:10px;bottom:10px;padding:4px 10px 4px 8px;gap:6px;font-size:11px;line-height:1.2;white-space:nowrap;max-width:none}
+body.ac-has-vhero .ac-hx > .w-background-video .ac-hx-pill.ac-pill-live *{font-size:11px;line-height:1.2;margin:0}
+.ac-pill-live .ac-ndis-mark{width:20px!important;height:20px!important;margin:0!important}
+.ac-live-dot{width:7px;height:7px}
+.ac-pill-more{display:none}
+}
