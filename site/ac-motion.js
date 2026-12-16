@@ -207,16 +207,32 @@
   function ndisBadges(){
     var pill = D.querySelector('.ac-hx-pill');
     if (pill && !pill.querySelector('.ac-ndis-mark')) { var im = D.createElement('img'); im.className='ac-ndis-mark'; im.src=MEDIA+'img/ndis-i-love.png'; im.alt='I love NDIS'; im.width=30; im.height=30; pill.insertBefore(im, pill.firstChild); }
+    var vid = D.querySelector('.ac-hx > .w-background-video');
+    if (pill && vid && !pill.classList.contains('ac-pill-live')) { pill.classList.add('ac-pill-live'); var dot = D.createElement('span'); dot.className = 'ac-live-dot'; dot.setAttribute('aria-hidden','true'); pill.insertBefore(dot, pill.firstChild); vid.appendChild(pill); }
     var fl = D.querySelector('.ac-footer-logo-img');
     if (fl && !D.querySelector('.ac-ndis-badge')) { var bd = D.createElement('div'); bd.className='ac-ndis-badge'; bd.innerHTML='<img src="'+MEDIA+'img/ndis-i-love.png" alt="I love NDIS" width="34" height="34">Registered NDIS provider'; fl.parentNode.insertBefore(bd, fl.nextSibling); }
   }
   var SUPPORT_OPTS=['In-home support','Supported Independent Living (SIL)','Short-term accommodation & respite','Community participation','Community nursing care','Therapeutic supports','Specialist Disability Accommodation (SDA)','Not sure yet, help me choose'];
   var FUND_OPTS=['NDIA-managed (Agency-managed)','Plan-managed','Self-managed','A mix of these','Waiting for NDIS approval / applying now','Paying privately','Not sure'];
+  function popupForm(){
+    var cb = D.getElementById('callback-form'); if (!cb || cb.dataset.acMatch) return;
+    var sub = cb.querySelector('[type="submit"]'); if (!sub) return; cb.dataset.acMatch = '1';
+    var lcls = (cb.querySelector('label') || {}).className || 'ac-label', icls = (cb.querySelector('input.w-input') || {}).className || 'ac-input w-input';
+    function lab(inp){ var l = inp.id ? cb.querySelector('label[for="'+inp.id+'"]') : null; if (!l) { var p = inp.previousElementSibling; if (p && p.tagName === 'LABEL') l = p; } return l; }
+    function mk(tag, id, name){ var e = cb.querySelector('[name="'+name+'"]'); if (e) return e; e = D.createElement(tag); e.id = id; e.name = name; e.className = icls; e.setAttribute('data-name', name); return e; }
+    function row(inp, text, req){ if (!inp) return; var l = lab(inp); if (!l) { l = D.createElement('label'); l.className = lcls; } if (inp.id) l.setAttribute('for', inp.id); l.textContent = text; inp.required = !!req; cb.insertBefore(l, sub); cb.insertBefore(inp, sub); }
+    var tm = D.getElementById('cb-time'); if (tm) { var tl = lab(tm); if (tl) tl.remove(); tm.remove(); }
+    var nm = D.getElementById('cb-name'), em = D.getElementById('cb-email'), ph = D.getElementById('cb-phone'), pc = D.getElementById('cb-postcode');
+    if (em) em.type = 'email';
+    var sv = mk('select', 'cb-service', 'Service'), fd = mk('select', 'cb-funding', 'Funding'), ms = mk('textarea', 'cb-message', 'Message'); ms.rows = 3; ms.maxLength = 5000;
+    row(nm, 'Full name *', true); row(em, 'Email *', true); row(ph, 'Phone *', true); row(pc, 'Postcode *', true);
+    row(sv, 'What support are you looking for?', false); row(fd, 'How would you like to fund your support?', false); row(ms, 'Tell us a little about what you need (optional)', false);
+    if (sub.tagName === 'INPUT') sub.value = 'Send enquiry'; else sub.textContent = 'Send enquiry';
+    var intro = D.querySelector('.ac-pop-intro'); if (intro) intro.textContent = 'Tell us a little about what you need and we’ll get back to you within 24 hours.';
+  }
   function formOptions(){
     D.querySelectorAll('form select[name="Service"]').forEach(function(sel){
       if (sel.dataset.acDone) return; sel.dataset.acDone='1';
-      var pop = !!sel.closest('.ac-pop');
-      if (pop) { sel.innerHTML = '<option value="">Select a service</option>' + SUPPORT_OPTS.map(function(o){ return '<option value="'+o+'">'+o+'</option>'; }).join(''); return; }
       var wrap = D.createElement('div'); wrap.className='ac-chips'; wrap.setAttribute('role','group'); wrap.setAttribute('aria-label','What support are you looking for? Choose one or more');
       var picked = [];
       var sync = function(){ var val = picked.join(', '); sel.innerHTML = '<option value="'+val.replace(/"/g,'&quot;')+'" selected>'+(val || 'None selected')+'</option>'; };
@@ -238,14 +254,14 @@
         t.parentNode.insertBefore(lab, t.nextSibling); t.parentNode.insertBefore(s2, lab.nextSibling); }
     }
   }
-  /* popup: open the callback form 10 seconds after the page loads, once per visit */
+  /* popup: open the callback form 15 seconds after the page loads, once per visit */
   try { sessionStorage.setItem('ac_pop_closed','1'); } catch(e){}  /* stops the old 3-second auto-open */
   var popStarted = false;
   function popupTimer(){
     if (popStarted) return; popStarted = true;
     var done; try { done = sessionStorage.getItem('ac_pop2_shown') === '1' || !!localStorage.getItem('ac_lead_done'); } catch(e){ done = false; }
     if (done || /\/contact\/?$/.test(location.pathname)) return;
-    var wait = Math.max(500, 10000 - (window.performance ? performance.now() : 0));
+    var wait = Math.max(500, 15000 - (window.performance ? performance.now() : 0));
     setTimeout(function tryOpen(){
       var pop = D.getElementById('ac-pop'), fab = D.getElementById('ac-fab');
       if (!pop || !fab) { setTimeout(tryOpen, 1000); return; }
@@ -264,7 +280,7 @@
     try { buildMobileNav(); } catch(e) { console.warn('ac nav', e); }
     try { buildReel(); } catch(e) { console.warn('ac reel', e); }
     try { buildAcc(); } catch(e) { console.warn('ac acc', e); }
-    try { ndisBadges(); formOptions(); } catch(e) { console.warn('ac forms', e); }
+    try { ndisBadges(); popupForm(); formOptions(); } catch(e) { console.warn('ac forms', e); }
     try { popupTimer(); } catch(e) { console.warn('ac pop', e); }
     if (reduce || !W.gsap) return;
     try { start(); } catch(err) { console.warn('ac motion', err); }
