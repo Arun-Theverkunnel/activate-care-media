@@ -172,7 +172,7 @@
       if (mbar) g.from(mbar, {yPercent: 110, duration: .9, ease: 'expo.out', delay: 1.4, clearProps: 'transform'});
       /* call-to-action buttons pulse once when they come into view */
       $$('.ac-cta .ac-btn, .ac-hx-actions .ac-btn').forEach(function(b){
-        g.fromTo(b, {scale: .9}, {scale: 1, duration: .9, ease: 'elastic.out(1, .5)', scrollTrigger: {trigger: b, start: 'top 92%', once: true}});
+        g.fromTo(b, {scale: .9}, {scale: 1, duration: .9, ease: 'elastic.out(1, .5)', clearProps: 'transform', scrollTrigger: {trigger: b, start: 'top 92%', once: true}});
       });
     }
 
