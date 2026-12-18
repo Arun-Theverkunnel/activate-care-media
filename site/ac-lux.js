@@ -150,6 +150,36 @@
 
 
 
+
+    /* ---------- headings ---------- */
+    var heads = $$('.ac-section-head h2, .ac-why-grid h2, .ac-housing-head h2, .ac-cta-box h2, .ac-pagehead-inner h1, .ac-hx-title');
+    heads.forEach(function(h){
+      /* a short accent line draws in under each section heading */
+      if (!h.matches('.ac-hx-title') && !h.querySelector('.ac-h-line')) {
+        var ln = D.createElement('span'); ln.className = 'ac-h-line'; ln.setAttribute('aria-hidden', 'true'); h.appendChild(ln);
+        if (getComputedStyle(h).textAlign === 'center') { ln.style.marginLeft = 'auto'; ln.style.marginRight = 'auto'; ln.style.transformOrigin = '50% 50%'; }
+        g.fromTo(ln, {scaleX: 0}, {scaleX: 1, duration: 1.2, ease: 'expo.inOut', delay: .5, scrollTrigger: {trigger: h, start: 'top 85%', once: true}});
+      }
+      /* letters tighten slightly as the heading moves up the screen */
+      g.fromTo(h, {letterSpacing: '0.02em'}, {letterSpacing: getComputedStyle(h).letterSpacing === 'normal' ? '0em' : getComputedStyle(h).letterSpacing, ease: 'none',
+        scrollTrigger: {trigger: h, start: 'top 100%', end: 'top 45%', scrub: .6}});
+      /* a soft light sweeps across the words once they have landed */
+      var sweep = D.createElement('span'); sweep.className = 'ac-h-sweep'; sweep.setAttribute('aria-hidden', 'true');
+      if (getComputedStyle(h).position === 'static') h.style.position = 'relative';
+      h.appendChild(sweep); h.style.clipPath = 'inset(-30% 0 -30% 0)';
+      g.fromTo(sweep, {xPercent: -120}, {xPercent: 220, duration: 1.6, ease: 'power2.inOut', delay: 1.1, scrollTrigger: {trigger: h, start: 'top 85%', once: true}});
+      /* desktop: the words ripple when the mouse passes over */
+      if (fine) {
+        var words = $$('.ac-wi', h), busy = false;
+        h.addEventListener('mouseenter', function(){ if (busy || !words.length) return; busy = true;
+          g.to(words, {y: -8, duration: .25, ease: 'power2.out', stagger: .035, yoyo: true, repeat: 1, onComplete: function(){ busy = false; }}); });
+      }
+    });
+    /* card and step titles rise in with a slight lean */
+    $$('.ac-service-card h3, .ac-step-title, .ac-incl-title, .ac-values-grid h3').forEach(function(t){
+      g.from(t, {y: 22, skewY: 3, autoAlpha: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity,visibility', scrollTrigger: {trigger: t, start: 'top 92%', once: true}});
+    });
+
     /* ---------- glass 3D icons: float, flip in, spin ---------- */
     var icons = $$('.ac-footer-social .ac-soc, .ac-step-num, .ac-ndis-mark, .ac-ndis-badge img, .ac-aarpo-mark, .ac-reel-num, .ac-acc-num');
     icons.forEach(function(ic, i){
