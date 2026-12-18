@@ -149,6 +149,23 @@
     });
 
 
+
+    /* ---------- glass 3D icons: float, flip in, spin ---------- */
+    var icons = $$('.ac-footer-social .ac-soc, .ac-step-num, .ac-ndis-mark, .ac-ndis-badge img, .ac-reel-num, .ac-acc-num');
+    icons.forEach(function(ic, i){
+      g.set(ic, {transformPerspective: 600});
+      g.to(ic, {y: -3, rotationX: 10, rotationY: -12, duration: g.utils.random(2.2, 3.2), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: (i % 5) * .35});
+    });
+    var socs = $$('.ac-footer-social .ac-soc');
+    if (socs.length) g.from(socs, {rotationY: -180, scale: .6, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.6)', stagger: .12,
+      scrollTrigger: {trigger: socs[0], start: 'top 95%', once: true}, clearProps: 'opacity,visibility,scale'});
+    var marks = $$('.ac-ndis-mark, .ac-ndis-badge img');
+    var coin = function(el){ g.to(el, {rotationY: '+=360', duration: 1.4, ease: 'power3.inOut', overwrite: false}); };
+    marks.forEach(function(m, i){ g.delayedCall(2 + i, function(){ coin(m); }); setInterval(function(){ if (!D.hidden) coin(m); }, 9000 + i * 1500); });
+    $$('.ac-footer-social .ac-soc, .ac-step-num').forEach(function(el){
+      el.addEventListener('mouseenter', function(){ g.to(el, {rotationY: '+=360', duration: .9, ease: 'power3.out', overwrite: false}); });
+    });
+
     /* ---------- phones: more motion that works with touch and scrolling ---------- */
     if (W.matchMedia('(max-width:767px)').matches) {
       /* service cards open up from a smaller rounded window as they scroll in */
