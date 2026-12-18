@@ -208,3 +208,17 @@ body.ac-has-vhero .ac-hx > .w-background-video .ac-hx-pill.ac-pill-live *{font-s
 .ac-tilt{position:relative;transform-style:preserve-3d;will-change:transform}
 .ac-glare{position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s ease;mix-blend-mode:soft-light}
 @media (prefers-reduced-motion:reduce){.ac-curtain,.ac-progress{display:none!important}.ac-btn-primary::after{display:none}}
+/* ---- floating glass header ---- */
+@property --ac-shine{syntax:'<percentage>';inherits:false;initial-value:160%}
+header.ac-nav,body.ac-has-vhero header.ac-nav{top:14px!important;left:50%!important;right:auto!important;width:min(1320px,calc(100% - 32px))!important;margin-left:calc(min(1320px,calc(100% - 32px)) / -2)!important;border-radius:24px!important;background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.58))!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(15,102,112,.08),0 1px 2px rgba(11,48,54,.06),0 12px 28px -10px rgba(11,48,54,.22),0 30px 60px -30px rgba(11,48,54,.35)!important}
+header.ac-nav.ac-nav-scrolled{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.7))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(15,102,112,.08),0 2px 4px rgba(11,48,54,.06),0 18px 40px -14px rgba(11,48,54,.32),0 40px 80px -40px rgba(11,48,54,.4)!important}
+header.ac-nav .ac-menu{background:rgba(255,255,255,.55)!important;border-color:rgba(15,102,112,.12)!important;box-shadow:inset 0 1px 2px rgba(11,48,54,.06)!important}
+body.ac-has-vhero .ac-hx{padding-top:calc(var(--ac-navh,96px) + 32px)}
+body.ac-has-vhero .ac-hx > .w-background-video{border-radius:0}
+@media (max-width:767px){header.ac-nav,body.ac-has-vhero header.ac-nav{top:8px!important;width:calc(100% - 16px)!important;margin-left:calc((100% - 16px) / -2)!important;border-radius:18px!important}body.ac-has-vhero .ac-hx{padding-top:calc(var(--ac-navh,76px) + 18px)}}
+.ac-progress{top:0}
+/* ---- 3D logo ---- */
+.ac-logo3d{position:relative;display:inline-block;line-height:0;perspective:700px}
+.ac-logo3d img{display:block;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 1.5px 0 rgba(15,102,112,.22)) drop-shadow(0 3px 2px rgba(11,48,54,.16)) drop-shadow(0 8px 12px rgba(11,48,54,.16))}
+.ac-logo3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 60%);background-size:260% 100%;background-repeat:no-repeat;background-position:var(--ac-shine) 0;-webkit-mask:var(--ac-logo) center/contain no-repeat;mask:var(--ac-logo) center/contain no-repeat;mix-blend-mode:screen}
+@media (prefers-reduced-motion:reduce){.ac-logo3d::after{display:none}}

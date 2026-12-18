@@ -61,9 +61,32 @@
         nav.classList.toggle('ac-nav-scrolled', y > 40);
         if (D.body.classList.contains('ac-lock') || D.querySelector('.ac-pop.is-open')) return;
         var down = s.direction === 1 && y > 420;
-        if (down && shown) { shown = false; g.to(nav, {yPercent: -110, duration: .45, ease: 'power3.in', overwrite: true}); }
-        else if (!down && !shown) { shown = true; g.to(nav, {yPercent: 0, duration: .55, ease: 'power3.out', overwrite: true}); }
+        if (down && shown) { shown = false; g.to(nav, {y: -(nav.offsetHeight + 40), duration: .45, ease: 'power3.in', overwrite: true}); }
+        else if (!down && !shown) { shown = true; g.to(nav, {y: 0, duration: .55, ease: 'power3.out', overwrite: true}); }
       }});
+    }
+
+
+    /* 3D logo: turns into place, sways gently, follows the mouse, light glints across it */
+    var limg = D.querySelector('.ac-nav .ac-logo-img');
+    if (limg && !limg.parentNode.classList.contains('ac-logo3d')) {
+      var wrap = D.createElement('span'); wrap.className = 'ac-logo3d';
+      limg.parentNode.insertBefore(wrap, limg); wrap.appendChild(limg);
+      var setMask = function(){ wrap.style.setProperty('--ac-logo', 'url("' + (limg.currentSrc || limg.src) + '")'); };
+      limg.complete ? setMask() : limg.addEventListener('load', setMask);
+      g.set(limg, {transformPerspective: 700, transformOrigin: '50% 50%'});
+      var sway = g.to(limg, {rotationY: 7, rotationX: -2, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true});
+      g.from(limg, {rotationY: -75, rotationX: 18, z: -80, autoAlpha: 0, duration: 1.5, ease: 'expo.out', delay: .15, onComplete: function(){ sway.play(); }});
+      var glint = function(){ g.fromTo(wrap, {'--ac-shine': '160%'}, {'--ac-shine': '-60%', duration: 1.3, ease: 'power2.inOut'}); };
+      g.delayedCall(1.4, glint);
+      setInterval(function(){ if (!D.hidden) glint(); }, 7000);
+      if (fine) {
+        var navEl = D.querySelector('.ac-nav');
+        var lrx = g.quickTo(limg, 'rotationX', {duration: .7, ease: 'power3.out'}), lry = g.quickTo(limg, 'rotationY', {duration: .7, ease: 'power3.out'});
+        wrap.addEventListener('mouseenter', function(){ sway.pause(); glint(); });
+        wrap.addEventListener('mousemove', function(e){ var r = wrap.getBoundingClientRect(); lry(((e.clientX - r.left) / r.width - .5) * 30); lrx((.5 - (e.clientY - r.top) / r.height) * 24); });
+        wrap.addEventListener('mouseleave', function(){ lrx(0); lry(0); g.delayedCall(.8, function(){ sway.play(); }); });
+      }
     }
 
     /* kickers / eyebrows: letters gather in */
