@@ -163,11 +163,6 @@
       /* letters tighten slightly as the heading moves up the screen */
       g.fromTo(h, {letterSpacing: '0.02em'}, {letterSpacing: getComputedStyle(h).letterSpacing === 'normal' ? '0em' : getComputedStyle(h).letterSpacing, ease: 'none',
         scrollTrigger: {trigger: h, start: 'top 100%', end: 'top 45%', scrub: .6}});
-      /* a soft light sweeps across the words once they have landed */
-      var sweep = D.createElement('span'); sweep.className = 'ac-h-sweep'; sweep.setAttribute('aria-hidden', 'true');
-      if (getComputedStyle(h).position === 'static') h.style.position = 'relative';
-      h.appendChild(sweep); h.style.clipPath = 'inset(-30% 0 -30% 0)';
-      g.fromTo(sweep, {xPercent: -120}, {xPercent: 220, duration: 1.6, ease: 'power2.inOut', delay: 1.1, scrollTrigger: {trigger: h, start: 'top 85%', once: true}});
       /* desktop: the words ripple when the mouse passes over */
       if (fine) {
         var words = $$('.ac-wi', h), busy = false;
