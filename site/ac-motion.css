@@ -267,3 +267,6 @@ body.ac-has-vhero .ac-hx > .w-background-video{border-radius:0}
 .ac-h2-light .ac-h-line,.ac-cta-box .ac-h-line,.ac-why .ac-h-line{background:linear-gradient(90deg,#8CC5C2,#fff)}
 .ac-h-sweep{position:absolute;top:0;bottom:0;left:0;width:40%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));mix-blend-mode:soft-light;transform:translateX(-120%)}
 .ac-h-sweep{display:none!important}
+/* snappier taps everywhere */
+a,button,[role=button],[role=tab],.ac-chip-opt{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ac-step-num,.ac-footer-social .ac-soc,.ac-ndis-mark,.ac-aarpo-mark,.ac-logo3d img{backface-visibility:visible;will-change:transform}

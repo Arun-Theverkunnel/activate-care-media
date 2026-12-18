@@ -85,17 +85,17 @@
       var spinning = false;
       var spin = function(){ if (spinning || D.hidden) return; spinning = true; sway.pause();
         g.timeline({onComplete: function(){ g.set(limg, {rotationY: 0}); spinning = false; sway.restart(); }})
-          .to(limg, {rotationY: 360, rotationX: 0, duration: 1.8, ease: 'power3.inOut'})
+          .to(limg, {rotationY: 360, rotationX: 0, duration: 1.1, ease: 'power3.inOut'})
           .to(lshadow, {scaleX: .45, duration: .9, ease: 'sine.inOut', yoyo: true, repeat: 1}, 0)
           .add(glint, .7); };
       g.delayedCall(4.5, spin);
       setInterval(spin, 12000);
-      var glint = function(){ g.fromTo(wrap, {'--ac-shine': '160%'}, {'--ac-shine': '-60%', duration: 1.3, ease: 'power2.inOut'}); };
+      var glint = function(){ g.fromTo(wrap, {'--ac-shine': '160%'}, {'--ac-shine': '-60%', duration: .9, ease: 'power2.inOut'}); };
       g.delayedCall(1.4, glint);
       setInterval(function(){ if (!D.hidden) glint(); }, 7000);
       if (fine) {
         var navEl = D.querySelector('.ac-nav');
-        var lrx = g.quickTo(limg, 'rotationX', {duration: .7, ease: 'power3.out'}), lry = g.quickTo(limg, 'rotationY', {duration: .7, ease: 'power3.out'});
+        var lrx = g.quickTo(limg, 'rotationX', {duration: .35, ease: 'power3.out'}), lry = g.quickTo(limg, 'rotationY', {duration: .35, ease: 'power3.out'});
         wrap.addEventListener('mouseenter', function(){ if (spinning) return; sway.pause(); glint(); });
         wrap.addEventListener('mousemove', function(e){ var r = wrap.getBoundingClientRect(); lry(((e.clientX - r.left) / r.width - .5) * 30); lrx((.5 - (e.clientY - r.top) / r.height) * 24); });
         wrap.addEventListener('mouseleave', function(){ lrx(0); lry(0); g.delayedCall(.8, function(){ sway.play(); }); });
@@ -176,19 +176,26 @@
     });
 
     /* ---------- glass 3D icons: float, flip in, spin ---------- */
+    var floats = [];
     var icons = $$('.ac-footer-social .ac-soc, .ac-step-num, .ac-ndis-mark, .ac-ndis-badge img, .ac-aarpo-mark, .ac-reel-num, .ac-acc-num');
     icons.forEach(function(ic, i){
       g.set(ic, {transformPerspective: 600});
-      g.to(ic, {y: -3, rotationX: 14, duration: g.utils.random(2.2, 3.2), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: (i % 5) * .35});
+      floats.push(g.to(ic, {y: -3, rotationX: 14, duration: g.utils.random(1.5, 2.1), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: (i % 5) * .2, force3D: true}));
     });
+    /* save work: idle floats pause while their icon is off screen */
+    if ('IntersectionObserver' in W) {
+      var fio = new IntersectionObserver(function(es){ es.forEach(function(e){ var t = e.target._float; if (t) { e.isIntersecting ? t.resume() : t.pause(); } }); }, {rootMargin: '80px'});
+      icons.forEach(function(ic, i){ ic._float = floats[i]; fio.observe(ic); });
+    }
     var socs = $$('.ac-footer-social .ac-soc');
     if (socs.length) g.from(socs, {rotationY: -180, scale: .6, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.6)', stagger: .12,
       scrollTrigger: {trigger: socs[0], start: 'top 95%', once: true}, clearProps: 'opacity,visibility,scale'});
     var marks = $$('.ac-ndis-mark, .ac-ndis-badge img, .ac-aarpo-mark');
-    var coin = function(el){ g.to(el, {rotationY: '+=360', duration: 1.4, ease: 'power3.inOut', overwrite: false}); };
+    var coin = function(el){ g.to(el, {rotationY: '+=360', duration: .85, ease: 'power3.inOut', overwrite: false}); };
     marks.forEach(function(m, i){ g.delayedCall(2 + i, function(){ coin(m); }); setInterval(function(){ if (!D.hidden) coin(m); }, 9000 + i * 1500); });
     $$('.ac-footer-social .ac-soc, .ac-step-num').forEach(function(el){
-      el.addEventListener('mouseenter', function(){ g.to(el, {rotationY: '+=360', duration: .9, ease: 'power3.out', overwrite: false}); });
+      var spinNow = function(){ if (el._spin && el._spin.isActive()) return; el._spin = g.to(el, {rotationY: '+=360', duration: .5, ease: 'power2.out', overwrite: false}); };
+      el.addEventListener('mouseenter', spinNow); el.addEventListener('touchstart', spinNow, {passive: true});
     });
 
     /* ---------- phones: more motion that works with touch and scrolling ---------- */
@@ -222,7 +229,7 @@
 
     /* magnetic buttons */
     $$('.ac-btn, .ac-nav-cta .ac-btn, .ac-acc-go, .ac-fab').forEach(function(b){
-      var xTo = g.quickTo(b, 'x', {duration: .5, ease: 'power3.out'}), yTo = g.quickTo(b, 'y', {duration: .5, ease: 'power3.out'});
+      var xTo = g.quickTo(b, 'x', {duration: .25, ease: 'power3.out'}), yTo = g.quickTo(b, 'y', {duration: .25, ease: 'power3.out'});
       b.addEventListener('mousemove', function(e){ var r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .25); yTo((e.clientY - r.top - r.height / 2) * .35); });
       b.addEventListener('mouseleave', function(){ xTo(0); yTo(0); });
     });
@@ -231,7 +238,7 @@
     $$('.ac-service-card').forEach(function(c){
       c.classList.add('ac-tilt');
       var glare = D.createElement('span'); glare.className = 'ac-glare'; glare.setAttribute('aria-hidden', 'true'); c.appendChild(glare);
-      var rx = g.quickTo(c, 'rotationX', {duration: .6, ease: 'power3.out'}), ry = g.quickTo(c, 'rotationY', {duration: .6, ease: 'power3.out'});
+      var rx = g.quickTo(c, 'rotationX', {duration: .3, ease: 'power3.out'}), ry = g.quickTo(c, 'rotationY', {duration: .3, ease: 'power3.out'});
       g.set(c, {transformPerspective: 900});
       c.addEventListener('mousemove', function(e){ var r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
         ry((px - .5) * 8); rx((.5 - py) * 6); glare.style.background = 'radial-gradient(circle at ' + (px * 100) + '% ' + (py * 100) + '%, rgba(255,255,255,.28), rgba(255,255,255,0) 55%)'; glare.style.opacity = 1; });
