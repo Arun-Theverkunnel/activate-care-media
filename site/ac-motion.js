@@ -276,14 +276,14 @@
 
   /* hero video: play our own full-quality 1080p file instead of Webflow's compressed copy */
   (function(){
-    var HERO = 'https://cdn.jsdelivr.net/gh/Arun-Theverkunnel/activate-care-media@e777296c66fd/hero/';
+    var HERO = 'https://cdn.jsdelivr.net/gh/Arun-Theverkunnel/activate-care-media@86df867a7a60/hero/';
     function swap(){
       var v = D.querySelector('.ac-hx > .w-background-video > video'); if (!v || v.dataset.acHq) return; v.dataset.acHq = '1';
       v.querySelectorAll('source').forEach(function(s){ s.remove(); });
-      v.style.backgroundImage = 'url(' + HERO + 'activate-hero-v2-poster.jpg)';
-      v.setAttribute('poster', HERO + 'activate-hero-v2-poster.jpg');
+      v.style.backgroundImage = 'url(' + HERO + 'activate-hero-v3-poster.jpg)';
+      v.setAttribute('poster', HERO + 'activate-hero-v3-poster.jpg');
       v.muted = true; v.loop = true; v.playsInline = true;
-      v.src = HERO + 'activate-hero-v2-1080p.mp4';
+      v.src = HERO + 'activate-hero-v3-1080p.mp4';
       var p = v.play(); if (p && p.catch) p.catch(function(){});
     }
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', swap); else swap();
