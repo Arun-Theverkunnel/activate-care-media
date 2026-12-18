@@ -212,6 +212,12 @@
     var fl = D.querySelector('.ac-footer-logo-img');
     if (fl && !D.querySelector('.ac-ndis-badge')) { var bd = D.createElement('div'); bd.className='ac-ndis-badge'; bd.innerHTML='<img src="'+MEDIA+'img/ndis-i-love.png" alt="I love NDIS" width="34" height="34">Registered NDIS provider'; fl.parentNode.insertBefore(bd, fl.nextSibling); }
   }
+  function creditBadge(){
+    var a = D.querySelector('#ac-credit a'); if (!a || a.querySelector('.ac-aarpo-mark')) return;
+    a.classList.add('ac-credit-badge');
+    var m = D.createElement('span'); m.className = 'ac-aarpo-mark'; m.setAttribute('aria-hidden', 'true'); m.textContent = 'A';
+    a.insertBefore(m, a.firstChild);
+  }
   var SUPPORT_OPTS=['In-home support','Supported Independent Living (SIL)','Short-term accommodation & respite','Community participation','Community nursing care','Therapeutic supports','Specialist Disability Accommodation (SDA)','Not sure yet, help me choose'];
   var FUND_OPTS=['NDIA-managed (Agency-managed)','Plan-managed','Self-managed','A mix of these','Waiting for NDIS approval / applying now','Paying privately','Not sure'];
   function popupForm(){
@@ -295,7 +301,7 @@
     try { buildMobileNav(); } catch(e) { console.warn('ac nav', e); }
     try { buildReel(); } catch(e) { console.warn('ac reel', e); }
     try { buildAcc(); } catch(e) { console.warn('ac acc', e); }
-    try { ndisBadges(); popupForm(); formOptions(); } catch(e) { console.warn('ac forms', e); }
+    try { ndisBadges(); creditBadge(); popupForm(); formOptions(); } catch(e) { console.warn('ac forms', e); }
     try { popupTimer(); } catch(e) { console.warn('ac pop', e); }
     if (reduce || !W.gsap) return;
     try { start(); } catch(err) { console.warn('ac motion', err); }
