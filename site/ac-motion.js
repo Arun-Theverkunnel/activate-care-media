@@ -41,8 +41,6 @@
       g.fromTo(vid, {clipPath:'inset(5% 5% 5% 5% round 28px)'}, {clipPath:'inset(0% 0% 0% 0% round 0px)', duration:1.4, ease:'power4.inOut', clearProps:'clipPath'});
       var v = vid.querySelector('video');
       if (v) {
-        g.fromTo(v, {scale:1.12}, {scale:1, duration:1.8, ease:'power3.out'});
-        if (ST) g.to(v, {yPercent:8, ease:'none', scrollTrigger:{trigger:vid, start:'top top', end:'bottom top', scrub:true}});
       }
     }
     var title = D.querySelector('.ac-hx-title');
@@ -275,6 +273,21 @@
     }, wait);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', popupTimer); else popupTimer();
+
+  /* hero video: play our own full-quality 1080p file instead of Webflow's compressed copy */
+  (function(){
+    var HERO = 'https://cdn.jsdelivr.net/gh/Arun-Theverkunnel/activate-care-media@e777296c66fd/hero/';
+    function swap(){
+      var v = D.querySelector('.ac-hx > .w-background-video > video'); if (!v || v.dataset.acHq) return; v.dataset.acHq = '1';
+      v.querySelectorAll('source').forEach(function(s){ s.remove(); });
+      v.style.backgroundImage = 'url(' + HERO + 'activate-hero-v2-poster.jpg)';
+      v.setAttribute('poster', HERO + 'activate-hero-v2-poster.jpg');
+      v.muted = true; v.loop = true; v.playsInline = true;
+      v.src = HERO + 'activate-hero-v2-1080p.mp4';
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+    }
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', swap); else swap();
+  })();
 
   var tries = 0;
   (function boot(){
