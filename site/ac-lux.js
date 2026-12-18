@@ -118,11 +118,6 @@
         scrollTrigger: {trigger: b, start: 'top 95%', end: 'top 55%', scrub: .6}});
     });
 
-    /* trust strip items: soft stagger */
-    $$('.ac-trust-item').forEach(function(t, i){
-      g.from(t, {y: 18, autoAlpha: 0, duration: .8, ease: 'power3.out', delay: i * .08, scrollTrigger: {trigger: t, start: 'top 95%', once: true}});
-    });
-
     /* footer: columns lift in */
     var fcols = $$('.ac-footer-col, .ac-footer-brand, .ac-footer-bottom, .ac-footer-ack, #ac-credit');
     if (fcols.length) g.from(fcols, {y: 40, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: .07,
