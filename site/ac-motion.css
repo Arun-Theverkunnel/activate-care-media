@@ -191,3 +191,20 @@ body.ac-has-vhero .ac-hx > .w-background-video .ac-hx-pill.ac-pill-live *{font-s
 #ac-credit{margin-top:12px;font-size:14px;opacity:1}
 #ac-credit a{color:#fff;font-weight:700;letter-spacing:.02em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);transition:border-color .2s ease,opacity .2s ease}
 #ac-credit a:hover{border-color:currentColor;opacity:1}
+/* ---- luxury layer ---- */
+.ac-curtain{position:fixed;inset:0;z-index:3000;pointer-events:none;background:#0F6670;transform:scaleY(0);transform-origin:50% 100%}
+.ac-curtain.is-cover{transform:scaleY(1)}
+.ac-curtain.is-enter{transition:transform .5s cubic-bezier(.76,0,.24,1);transform-origin:50% 100%}
+.ac-curtain.is-leave{transition:transform .8s cubic-bezier(.76,0,.24,1);transform-origin:50% 0;transform:scaleY(0)}
+.ac-curtain-mark{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:0;transition:opacity .2s ease .25s}
+.ac-curtain.is-cover:not(.is-leave) .ac-curtain-mark{opacity:1;animation:acSpin .8s linear infinite}
+@keyframes acSpin{to{transform:rotate(360deg)}}
+.ac-progress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:1200;pointer-events:none;background:linear-gradient(90deg,#8CC5C2,#0F6670);transform:scaleX(0);transform-origin:0 50%}
+.ac-nav{transition:box-shadow .4s ease,background-color .4s ease}
+.ac-nav.ac-nav-scrolled{box-shadow:0 14px 34px -22px rgba(11,48,54,.45)}
+.ac-btn-primary{position:relative;overflow:hidden;isolation:isolate}
+.ac-btn-primary::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;z-index:-1;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ac-btn-primary:hover::after{left:130%}
+.ac-tilt{position:relative;transform-style:preserve-3d;will-change:transform}
+.ac-glare{position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s ease;mix-blend-mode:soft-light}
+@media (prefers-reduced-motion:reduce){.ac-curtain,.ac-progress{display:none!important}.ac-btn-primary::after{display:none}}
