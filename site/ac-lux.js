@@ -77,13 +77,26 @@
       g.set(limg, {transformPerspective: 700, transformOrigin: '50% 50%'});
       var sway = g.to(limg, {rotationY: 7, rotationX: -2, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true});
       g.from(limg, {rotationY: -75, rotationX: 18, z: -80, autoAlpha: 0, duration: 1.5, ease: 'expo.out', delay: .15, onComplete: function(){ sway.play(); }});
+      /* floating: the logo bobs gently above a soft shadow that breathes with it */
+      var lshadow = D.createElement('span'); lshadow.className = 'ac-logo-shadow'; lshadow.setAttribute('aria-hidden', 'true'); wrap.appendChild(lshadow);
+      var bob = g.timeline({repeat: -1, yoyo: true, defaults: {duration: 2.4, ease: 'sine.inOut'}});
+      bob.to(limg, {y: -4}, 0).to(lshadow, {scaleX: .72, opacity: .22}, 0);
+      /* every few seconds: one smooth full turn, like a coin catching the light */
+      var spinning = false;
+      var spin = function(){ if (spinning || D.hidden) return; spinning = true; sway.pause();
+        g.timeline({onComplete: function(){ g.set(limg, {rotationY: 0}); spinning = false; sway.restart(); }})
+          .to(limg, {rotationY: 360, rotationX: 0, duration: 1.8, ease: 'power3.inOut'})
+          .to(lshadow, {scaleX: .45, duration: .9, ease: 'sine.inOut', yoyo: true, repeat: 1}, 0)
+          .add(glint, .7); };
+      g.delayedCall(4.5, spin);
+      setInterval(spin, 12000);
       var glint = function(){ g.fromTo(wrap, {'--ac-shine': '160%'}, {'--ac-shine': '-60%', duration: 1.3, ease: 'power2.inOut'}); };
       g.delayedCall(1.4, glint);
       setInterval(function(){ if (!D.hidden) glint(); }, 7000);
       if (fine) {
         var navEl = D.querySelector('.ac-nav');
         var lrx = g.quickTo(limg, 'rotationX', {duration: .7, ease: 'power3.out'}), lry = g.quickTo(limg, 'rotationY', {duration: .7, ease: 'power3.out'});
-        wrap.addEventListener('mouseenter', function(){ sway.pause(); glint(); });
+        wrap.addEventListener('mouseenter', function(){ if (spinning) return; sway.pause(); glint(); });
         wrap.addEventListener('mousemove', function(e){ var r = wrap.getBoundingClientRect(); lry(((e.clientX - r.left) / r.width - .5) * 30); lrx((.5 - (e.clientY - r.top) / r.height) * 24); });
         wrap.addEventListener('mouseleave', function(){ lrx(0); lry(0); g.delayedCall(.8, function(){ sway.play(); }); });
       }
@@ -134,6 +147,34 @@
       }});
       function apply(){ anims.forEach(function(a){ a.playbackRate = state.v; }); g.set(tr, {skewX: state.skew}); }
     });
+
+
+    /* ---------- phones: more motion that works with touch and scrolling ---------- */
+    if (W.matchMedia('(max-width:767px)').matches) {
+      /* service cards open up from a smaller rounded window as they scroll in */
+      $$('.ac-service-card').forEach(function(c){
+        g.fromTo(c, {clipPath: 'inset(8% 6% 8% 6% round 30px)', scale: .94}, {clipPath: 'inset(0% 0% 0% 0% round 24px)', scale: 1, ease: 'none',
+          scrollTrigger: {trigger: c, start: 'top 98%', end: 'top 60%', scrub: .5}});
+        var img = c.querySelector('.ac-svc-img');
+        if (img) g.fromTo(img, {backgroundPosition: '50% 30%'}, {backgroundPosition: '50% 70%', ease: 'none', scrollTrigger: {trigger: c, start: 'top bottom', end: 'bottom top', scrub: true}});
+      });
+      /* steps slide in from alternating sides */
+      $$('.ac-step').forEach(function(st, i){
+        g.from(st, {x: i % 2 ? 50 : -50, rotate: i % 2 ? 2 : -2, duration: 1, ease: 'expo.out', scrollTrigger: {trigger: st, start: 'top 92%', once: true}});
+      });
+      /* service chips under the phone video glide in */
+      var chips = $$('.ac-reel-item');
+      if (chips.length) g.from(chips, {x: 40, autoAlpha: 0, duration: .8, ease: 'expo.out', stagger: .07, delay: .9, clearProps: 'transform,opacity,visibility'});
+      var reel = D.querySelector('.ac-reel-phone');
+      if (reel) g.fromTo(reel, {scale: .9, borderRadius: '44px'}, {scale: 1, borderRadius: '26px', ease: 'none', scrollTrigger: {trigger: reel, start: 'top 100%', end: 'top 45%', scrub: .5}});
+      /* sticky call bar rises up after a moment */
+      var mbar = D.querySelector('.ac-mbar');
+      if (mbar) g.from(mbar, {yPercent: 110, duration: .9, ease: 'expo.out', delay: 1.4, clearProps: 'transform'});
+      /* call-to-action buttons pulse once when they come into view */
+      $$('.ac-cta .ac-btn, .ac-hx-actions .ac-btn').forEach(function(b){
+        g.fromTo(b, {scale: .9}, {scale: 1, duration: .9, ease: 'elastic.out(1, .5)', scrollTrigger: {trigger: b, start: 'top 92%', once: true}});
+      });
+    }
 
     if (!fine) return;
 
